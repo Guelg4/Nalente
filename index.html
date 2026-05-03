@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nalente - Produtora Audiovisual. Transformando ideias em experiências visuais inesquecíveis.">
+  <meta name="keywords" content="Nalente, produtora, áudio visual, videomaker, storymaker, eventos, publicidade">
+  <meta name="author" content="Nalente">
+  <title>Nalente — VideoMaker</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="header.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="sections.css">
+</head>
+
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <!-- Noise texture overlay -->
+  <div class="noise"></div>
+
+  <!-- Three.js canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+
+  <!-- ========================================================
+       HEADER
+  ======================================================== -->
+  <header id="header">
+
+    <a href="#home" class="logo-wrap">
+      <img
+        src="assets/logo.png"
+        alt="Nalente Logo"
+        class="logo-img"
+      >
+      <span class="logo-text">NALENTE</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#process">Processo</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="https://wa.me/5581993837677" target="_blank" class="nav-cta">
+      Solicitar orçamento
+    </a>
+
+  </header>
+
+
+  <!-- ========================================================
+       HERO
+  ======================================================== -->
+  <section id="home">
+
+    
+
+    <h1 class="hero-title">
+      <span class="line"><span>CONTE SUA</span></span>
+      <span class="line"><span class="gold">HISTÓRIA</span></span>
+      <span class="line"><span>EM FRAMES</span></span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Transformamos suas ideias em experiências visuais cinematográficas.
+      Vídeos, stories e coberturas que capturam a essência do que você representa.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/5581993837677" target="_blank" class="btn-primary">
+        <!-- WhatsApp icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.85L.073 23.927l6.263-1.442A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-4.994-1.373l-.358-.213-3.716.855.887-3.613-.234-.372A9.786 9.786 0 012.182 12C2.182 6.579 6.579 2.182 12 2.182S21.818 6.579 21.818 12 17.421 21.818 12 21.818z"/>
+        </svg>
+        Solicitar orçamento
+      </a>
+      <a href="#portfolio" class="btn-ghost">Ver portfólio →</a>
+    </div>
+
+    <div class="hero-scroll-hint" id="scroll-hint">
+      <span class="scroll-line"></span>
+      <span>Scroll para explorar</span>
+    </div>
+
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat">
+        <div class="stat-number" data-count="200">0</div>
+        <div class="stat-label">Projetos entregues</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="50">0</div>
+        <div class="stat-label">Clientes atendidos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" data-count="3">0</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================
+       MARQUEE
+  ======================================================== -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">Videomaker         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Storymaker         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Cobertura de Eventos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Conteúdo para Marcas <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Fotografia         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Edição Profissional <span class="marquee-dot"></span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item">Videomaker         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Storymaker         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Cobertura de Eventos <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Conteúdo para Marcas <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Fotografia         <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Edição Profissional <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       SERVICES
+  ======================================================== -->
+  <section id="services">
+
+    <div class="services-header reveal">
+      <div>
+        <div class="section-label">O que fazemos</div>
+        <h2 class="section-title">NOSSOS<br><span class="gold">SERVIÇOS</span></h2>
+      </div>
+      <p class="services-desc">
+        Da ideia à entrega, criamos conteúdos visuais que comunicam, engajam
+        e posicionam marcas de forma autêntica e impactante.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="step-line"></div>
+        <div class="service-number">01</div>
+        <h3 class="service-name">VIDEOMAKER</h3>
+        <p class="service-desc">Produção de vídeos e conteúdos para redes sociais com qualidade cinematográfica e criatividade sem limites.</p>
+        <div class="service-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="step-line"></div>
+        <div class="service-number">02</div>
+        <h3 class="service-name">STORYMAKER</h3>
+        <p class="service-desc">Criação de conteúdos dinâmicos para stories, registrando eventos, rotinas e momentos importantes com narrativa.</p>
+        <div class="service-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="step-line"></div>
+        <div class="service-number">03</div>
+        <h3 class="service-name">COBERTURA DE EVENTOS</h3>
+        <p class="service-desc">Registro profissional de palestras, aniversários, cursos, ações institucionais e eventos em geral.</p>
+        <div class="service-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="step-line"></div>
+        <div class="service-number">04</div>
+        <h3 class="service-name">CONTEÚDO PARA MARCAS</h3>
+        <p class="service-desc">Produções visuais voltadas para fortalecimento de marca, divulgação e posicionamento digital estratégico.</p>
+        <div class="service-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       PORTFOLIO
+  ======================================================== -->
+  <section id="portfolio">
+
+    <div class="portfolio-header reveal">
+      <div class="section-label">Nosso trabalho</div>
+      <h2 class="section-title">PORTFÓLIO<br><span class="gold">EM DESTAQUE</span></h2>
+    </div>
+
+   <div class="video-wrapper">
+  <video id="main-video" loop muted playsinline poster="assets/thumb.jpg">
+    <source src="assets/apresentacao.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay" id="video-overlay">
+    <div class="play-btn">
+       <svg width="28" height="28" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-extras">
+      <div class="portfolio-extra-card reveal">
+        <div class="ex-icon">🎬</div>
+        <h4>Reels &amp; TikToks</h4>
+        <p>Conteúdos verticais pensados para engajamento máximo nas plataformas digitais.</p>
+      </div>
+      <div class="portfolio-extra-card reveal">
+        <div class="ex-icon">📸</div>
+        <h4>Fotografia</h4>
+        <p>Imagens que contam histórias — eventos, produtos, bastidores e muito mais.</p>
+      </div>
+      <div class="portfolio-extra-card reveal">
+        <div class="ex-icon">🏆</div>
+        <h4>Projetos Institucionais</h4>
+        <p>Vídeos corporativos e institucionais com roteiro, direção e finalização completa.</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================
+       PROCESS
+  ======================================================== -->
+  <section id="process">
+
+    <div class="reveal">
+      <div class="section-label">Como trabalhamos</div>
+      <h2 class="section-title">NOSSO<br><span class="gold">PROCESSO</span></h2>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-step">
+        <div class="step-line"></div>
+        <div class="step-num">01</div>
+        <h3 class="step-title">BRIEFING</h3>
+        <p class="step-desc">Entendemos sua visão, objetivos e público. Cada projeto começa com escuta e planejamento estratégico.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-line"></div>
+        <div class="step-num">02</div>
+        <h3 class="step-title">PRÉ-PRODUÇÃO</h3>
+        <p class="step-desc">Roteiro, storyboard, scouting de locações e preparação total para o dia da gravação.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-line"></div>
+        <div class="step-num">03</div>
+        <h3 class="step-title">PRODUÇÃO</h3>
+        <p class="step-desc">Filmagem com equipamento profissional, iluminação calibrada e direção de cena precisa.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-line"></div>
+        <div class="step-num">04</div>
+        <h3 class="step-title">ENTREGA</h3>
+        <p class="step-desc">Edição, color grading, trilha e entrega nos formatos otimizados para cada plataforma.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       CONTACT
+  ======================================================== -->
+  <section id="contact">
+    <div class="contact-inner">
+
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;">Vamos criar juntos</div>
+        <h2 class="section-title">PRONTO PARA<br><span class="gold">COMEÇAR?</span></h2>
+        <p>Conta pra gente sobre seu projeto. Estamos prontos para transformar sua ideia em algo extraordinário.</p>
+      </div>
+
+      <div class="contact-actions reveal">
+        <a href="https://wa.me/5581993837677" target="_blank" class="whatsapp-btn">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.85L.073 23.927l6.263-1.442A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-4.994-1.373l-.358-.213-3.716.855.887-3.613-.234-.372A9.786 9.786 0 012.182 12C2.182 6.579 6.579 2.182 12 2.182S21.818 6.579 21.818 12 17.421 21.818 12 21.818z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+        <div class="contact-info">(81) 99383-7677 · Recife, PE</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       FOOTER
+  ======================================================== -->
+  <footer>
+    <div class="footer-left">
+      <img
+        src="assets/logo.png"
+        alt="Nalente"
+        class="footer-logo"
+      >
+      <span class="footer-name">NALENTE</span>
+    </div>
+    <span class="footer-copy">&copy; 2026 Nalente &middot; Todos os direitos reservados</span>
+  </footer>
+
+
+  <!-- ========================================================
+       SCRIPTS (order matters)
+  ======================================================== -->
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP bundle -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Our modules -->
+  <script src="background.js"></script>
+  <script src="cursor.js"></script>
+  <script src="ui.js"></script>
+  <script src="animations.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* ================================================
+   TOKENS — Variáveis globais de design
+   ================================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --gold:          #f2cc00;
+  --gold-dim:      #c9a800;
+  --gold-glow:     rgba(242, 204, 0, 0.18);
+  --black:         #000000;
+  --deep:          #080808;
+  --surface:       #0f0f0f;
+  --surface2:      #161616;
+  --text:          #f0f0f0;
+  --text-muted:    #888;
+  --whatsapp:      #25d366;
+  --whatsapp-hover:#1ebe5d;
+
+  /* Typography */
+  --font-display:  'Bebas Neue', sans-serif;
+  --font-body:     'Syne', sans-serif;
+  --font-mono:     'Space Mono', monospace;
+
+  /* Easing */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ================================================
+   NOISE TEXTURE OVERLAY
+   ================================================ */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ================================================
+   SCROLL PROGRESS BAR
+   ================================================ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--gold);
+  z-index: 9999;
+  transform-origin: left;
+  box-shadow: 0 0 12px rgba(242, 204, 0, 0.6);
+}
+
+/* ================================================
+   THREE.JS CANVAS
+   ================================================ */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ================================================
+   REVEAL ANIMATION BASE
+   ================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ================================================
+   SECTION COMMONS
+   ================================================ */
+section {
+  position: relative;
+  z-index: 2;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.section-title .gold { color: var(--gold); }

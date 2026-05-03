@@ -1,0 +1,430 @@
+/* ================================================
+   SERVICES
+   ================================================ */
+#services {
+  padding: 120px 60px;
+  background: var(--deep);
+}
+
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.services-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  align-self: end;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--surface);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.service-card:hover              { background: var(--surface2); }
+.service-card:hover::before      { transform: scaleX(1); }
+
+.service-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(242, 204, 0, 0.1);
+  line-height: 1;
+  margin-bottom: 24px;
+  transition: color 0.4s;
+}
+
+.service-card:hover .service-number { color: rgba(242, 204, 0, 0.3); }
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--text);
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.service-arrow {
+  position: absolute;
+  bottom: 36px;
+  right: 36px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(242, 204, 0, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.service-card:hover .service-arrow {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: translate(4px, -4px);
+}
+
+.service-arrow svg {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  transition: stroke 0.3s;
+}
+
+.service-card:hover .service-arrow svg { stroke: var(--black); }
+
+/* ================================================
+   PORTFOLIO
+   ================================================ */
+#portfolio {
+  padding: 120px 60px;
+  background: var(--black);
+}
+
+.portfolio-header { margin-bottom: 64px; }
+
+.video-showcase {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.video-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px; /* Limita a largura no PC para não ficar gigante */
+  margin: 0 auto; /* Centraliza o vídeo perfeitamente na página */
+  aspect-ratio: 9 / 16; /* Força a proporção exata de vídeo vertical */
+  border-radius: 16px; /* Bordas arredondadas (opcional, mas fica lindo) */
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); /* Sombra para destacar do fundo */
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Como o wrapper agora é 9:16, o cover encaixa o vídeo 100% sem cortar nada */
+  display: block;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, opacity 0.3s;
+  cursor: pointer;
+}
+
+.video-overlay:hover        { background: rgba(0, 0, 0, 0.2); }
+.video-overlay.hidden       { opacity: 0; pointer-events: none; }
+
+.play-btn {
+  width: 88px;
+  height: 88px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+  box-shadow: 0 0 0 0 rgba(242, 204, 0, 0.4);
+}
+
+.video-overlay:hover .play-btn {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 24px rgba(242, 204, 0, 0.08),
+    0 0 0 48px rgba(242, 204, 0, 0.04);
+}
+
+.play-btn svg { fill: var(--black); margin-left: 5px; }
+
+/* Extra cards */
+.portfolio-extras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.portfolio-extra-card {
+  background: var(--surface);
+  padding: 40px 36px;
+}
+
+.portfolio-extra-card .ex-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.portfolio-extra-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.portfolio-extra-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ================================================
+   PROCESS
+   ================================================ */
+#process {
+  padding: 120px 60px;
+  background: var(--deep);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.process-step {
+  padding: 48px 36px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  transition: background 0.4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.process-step:last-child { border-right: none; }
+.process-step:hover      { background: rgba(242, 204, 0, 0.04); }
+
+.step-line {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.process-step:hover .step-line { transform: scaleX(1); }
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: rgba(242, 204, 0, 0.08);
+  line-height: 1;
+  margin-bottom: 32px;
+  transition: color 0.4s;
+}
+
+.process-step:hover .step-num { color: rgba(242, 204, 0, 0.2); }
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.step-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ================================================
+   CONTACT
+   ================================================ */
+#contact {
+  padding: 140px 60px;
+  background: var(--black);
+  text-align: center;
+}
+
+.contact-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.contact-inner .section-title {
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  margin-bottom: 32px;
+}
+
+.contact-inner p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 56px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--whatsapp);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 20px 44px;
+  border-radius: 4px;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.4s;
+}
+
+.whatsapp-btn:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(37, 211, 102, 0.35);
+}
+
+.whatsapp-icon {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.contact-info {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+footer {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border-top: 1px solid rgba(242, 204, 0, 0.1);
+  padding: 36px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo {
+  width: 36px;
+  height: auto;
+  filter: grayscale(1) brightness(0.5);
+  background-color: var(--gold);
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media (max-width: 1024px) {
+  header        { padding: 16px 32px; }
+  header.scrolled { padding: 12px 32px; }
+  #home         { padding: 0 32px; }
+  #services, #portfolio, #process, #contact { padding: 80px 32px; }
+  .services-header { grid-template-columns: 1fr; gap: 24px; }
+  .services-grid   { grid-template-columns: 1fr; }
+  .process-grid    { grid-template-columns: repeat(2, 1fr); }
+  footer           { padding: 28px 32px; }
+  .hero-stats      { display: none; }
+  nav              { display: none; }
+}
+
+@media (max-width: 640px) {
+  #home         { padding: 0 24px; }
+  #services, #portfolio, #process, #contact { padding: 64px 24px; }
+  .portfolio-extras { grid-template-columns: 1fr; }
+  .process-grid     { grid-template-columns: 1fr; }
+  .hero-actions     { flex-direction: column; align-items: flex-start; }
+  footer            { flex-direction: column; gap: 16px; text-align: center; }
+  body              { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+
+/* Isso faz o overlay sumir quando clicamos no play */
+.video-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.5s ease;
+}
